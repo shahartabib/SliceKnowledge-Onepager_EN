@@ -158,7 +158,7 @@
         
         .modules-intro h3::after {
             content: "🎯";
-            margin-right: 10px;
+            margin-left: 10px;
             font-size: 1.6rem;
         }
         
@@ -261,7 +261,7 @@
             content: "✓";
             color: #10b981;
             font-weight: bold;
-            margin-right: 10px;
+            margin-left: 10px;
             font-size: 1.2rem;
         }
         
@@ -540,63 +540,77 @@
         }
         
         .feature-list li {
-            padding: 10px 0;
-            color: #4b5563;
             display: flex;
-            align-items: center;
+            align-items: start;
+            margin-bottom: 12px;
+            color: #4b5563;
+            line-height: 1.6;
         }
         
         .feature-bullet {
-            width: 8px;
-            height: 8px;
-            background: #6b46c1;
+            width: 10px;
+            height: 10px;
+            background: #8b5cf6;
             border-radius: 50%;
-            margin-right: 12px;
+            margin: 6px 10px 0 0;
             flex-shrink: 0;
         }
         
         /* Footer */
         .footer {
-            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
-            padding: 30px;
-            border-radius: 12px;
+            border-top: 3px solid #e9d5ff;
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #6b7280;
             margin-top: 50px;
-            text-align: center;
-            color: #6b46c1;
-            border-top: 3px solid #6b46c1;
         }
         
-        .footer-content {
-            font-weight: 700;
+        .footer-content p {
             font-size: 1.1rem;
-            margin-bottom: 15px;
+            font-weight: 600;
+            color: #6b46c1;
         }
         
         .footer-contact {
-            color: #4b5563;
-            font-size: 0.95rem;
+            display: flex;
+            gap: 25px;
+            align-items: center;
         }
         
         .footer-contact div {
-            margin: 5px 0;
+            font-size: 1rem;
         }
         
+        /* Responsive */
         @media (max-width: 768px) {
+            .benefits-grid,
+            .features-grid,
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+            
+            .roi-grid,
             .audience-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: 1fr;
             }
             
             .how-it-works {
                 flex-direction: column;
             }
             
-            .benefits-grid,
-            .features-grid {
-                grid-template-columns: 1fr;
+            .header {
+                flex-direction: column;
+                text-align: center;
             }
             
-            .testimonials {
-                grid-template-columns: 1fr;
+            .header-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-banner h2 {
+                font-size: 1.5rem;
             }
         }
     </style>
@@ -607,22 +621,30 @@
         <div class="header">
             <div class="header-content">
                 <h1>SliceKnowledge</h1>
-                <p class="tagline">AI-Powered Bot Studio for Enterprise Knowledge & Content</p>
+                <p class="tagline">Comprehensive AI Platform for Knowledge Management and Organizational Content Creation</p>
             </div>
-            <div class="logo">📊</div>
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 0-2.04-3.44H3"></path>
+                    <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 1 2.04-3.44H21"></path>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                </svg>
+            </div>
         </div>
 
         <!-- Hero Banner -->
         <div class="hero-banner">
-            <h2>Create Powerful <span class="hero-highlight">Enterprise AI Assistants</span> in Minutes—No Coding Required</h2>
-            <p>Transform your organizational knowledge into intelligent, conversational AI bots that automate support, training, sales, and knowledge management across your entire organization. SliceKnowledge makes it simple for anyone—regardless of technical expertise—to build, deploy, and manage enterprise-grade AI assistants.</p>
+            <h2>Transform Organizational Knowledge Into <span class="hero-highlight">Smart, Accessible, and Personalized Content</span></h2>
+            <p>An advanced platform that combines artificial intelligence to create interactive learning units, cutting-edge multimedia content and smart assistants connected to your organizational data sources</p>
         </div>
 
         <!-- Video Section -->
         <div class="video-section">
-            <h2>See SliceKnowledge in Action</h2>
+            <h2>🎬 Discover the Power of SliceKnowledge</h2>
             <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/l2Q8OX-LH1I" 
+                <iframe 
+                    src="https://www.youtube.com/embed/l2Q8OX-LH1I" 
                     title="SliceKnowledge Demo"
                     frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
@@ -630,94 +652,303 @@
                     allowfullscreen>
                 </iframe>
             </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="https://youtu.be/l2Q8OX-LH1I" target="_blank" style="color: #8b5cf6; text-decoration: none; font-weight: 600; font-size: 1rem; transition: color 0.3s ease;">
+                    🔗 Can't see the video? Click here to watch on YouTube
+                </a>
+            </div>
         </div>
 
-        <!-- Modules Section Intro -->
+        <!-- Modules Introduction -->
+        <h2 class="section-title">The Three Core Modules</h2>
+        
         <div class="modules-intro">
-            <h3>Four Powerful Modules to Solve Real Business Problems</h3>
-            <p>SliceKnowledge provides an integrated suite of AI-powered modules that work together to help organizations automate knowledge sharing, create engaging content, analyze data insights, and develop intelligent customer-facing assistants. Each module solves specific business challenges while leveraging your existing organizational data and systems.</p>
+            <h3>A Complete Solution for Knowledge and Content Challenges in Your Organization</h3>
+            <p>SliceKnowledge provides three complementary modules that enable organizations to create, manage, and share knowledge and content intelligently and efficiently - from interactive learning and multimedia creation to smart bots</p>
         </div>
 
-        <!-- Module 1 -->
-        <div class="module-card">
-            <div class="module-header">
-                <div class="module-icon">🎓</div>
-                <div class="module-number">1</div>
-                <h2 class="module-title">Learning & Training Automation</h2>
+        <div class="modules-grid">
+            <!-- Module 1 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-number">1</div>
+                    <div class="module-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="module-title">Interactive Learning Units Module</h3>
+                </div>
+                <div class="module-content">
+                    <p><strong>The Challenge:</strong> Creating training and learning content is time-consuming, and content is not always tailored to each learner's individual needs.</p>
+                    <br>
+                    <p><strong>SliceKnowledge Solution:</strong> The platform automatically converts documents, procedures, presentations, and recordings into interactive learning content with full personalization - each learner receives a learning experience tailored to their pace, style, and knowledge level.</p>
+                    
+                    <div class="module-features">
+                        <h4>Key Capabilities:</h4>
+                        <ul>
+                            <li>Automatic conversion of source materials into interactive learning</li>
+                            <li>Full personalization - adapting content, pace, and style to the learner</li>
+                            <li>Creation of exercises, quizzes, and practical scenarios from content</li>
+                            <li>Progress tracking and identification of strengths and weaknesses</li>
+                            <li>Progressive learning that adapts to the learner's pace</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-            <p class="module-content">
-                Transform your organizational knowledge into interactive, personalized learning experiences. Create intelligent tutoring bots that automatically generate training materials, quizzes, and assessments from your internal documentation and knowledge bases.
-            </p>
-            <div class="module-features">
-                <h4>Key Capabilities:</h4>
-                <ul>
-                    <li>Automatic course generation from documents and videos</li>
-                    <li>Multi-format content creation (text, images, audio, video)</li>
-                    <li>Intelligent adaptive learning paths personalized to each learner</li>
-                    <li>Real-time progress tracking across all language pairs</li>
+
+            <!-- Module 2 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-number">2</div>
+                    <div class="module-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                        </svg>
+                    </div>
+                    <h3 class="module-title">AI Media Creation Studio</h3>
+                </div>
+                <div class="module-content">
+                    <p><strong>The Challenge:</strong> Creating high-quality visual and multimedia content requires technical skills, time, and significant workforce resources.</p>
+                    <br>
+                    <p><strong>SliceKnowledge Solution:</strong> An advanced studio that integrates a wide range of leading AI models to create high-quality images, videos, and audio - without requiring technical knowledge or design skills.</p>
+                    
+                    <div class="module-features">
+                        <h4>Key Capabilities:</h4>
+                        <ul>
+                            <li>Image and illustration creation using leading AI models</li>
+                            <li>Production of instructional videos and customized video content</li>
+                            <li>AI voiceovers in multiple languages including Hebrew and Arabic</li>
+                            <li>Integration of text, images, video, and audio into rich content</li>
+                            <li>Simple, user-friendly interface requiring no technical knowledge</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 3 -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-number">3</div>
+                    <div class="module-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="module-title">Smart Bots Studio</h3>
+                </div>
+                <div class="module-content">
+                    <p><strong>The Challenge:</strong> Employees spend a lot of time searching for internal organizational information, and internal support processes are not efficient.</p>
+                    <br>
+                    <p><strong>SliceKnowledge Solution:</strong> An advanced studio for creating smart digital assistants connected to all organizational data sources - business support, report analysis, content creation, learning and information search, all in natural language.</p>
+                    
+                    <div class="module-features">
+                        <h4>Types of Bots You Can Create:</h4>
+                        <ul>
+                            <li><strong>Business Support Bot</strong> - Immediate answers to questions about products, services, pricing, and procedures</li>
+                            <li><strong>Data Analysis Bot</strong> - Report analysis, summary creation, and data-driven insights</li>
+                            <li><strong>Content Creation Bot</strong> - Writing documents, reports, and business content in organizational style</li>
+                            <li><strong>Learning and Training Bot</strong> - Personal guidance for learners with adaptation to pace and learning style</li>
+                            <li><strong>Internal Search Bot</strong> - Finding information in SharePoint, OneDrive, and additional systems</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Module Explanations -->
+        <h2 class="section-title">Deep Dive Into the Modules</h2>
+        
+        <!-- Module 1 Detailed -->
+        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); padding: 35px; border-radius: 16px; margin-bottom: 30px; border-left: 5px solid #10b981;">
+            <h3 style="color: #065f46; font-size: 1.6rem; margin-bottom: 20px; display: flex; align-items: center;">
+                <span style="background: #10b981; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; font-weight: bold;">1</span>
+                Interactive Learning Module - Use Cases
+            </h3>
+            
+            <div style="display: grid; gap: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 10px; border-left: 3px solid #10b981;">
+                    <h4 style="color: #065f46; margin-bottom: 12px; font-size: 1.2rem;">💼 Scenario 1: Onboarding New Employees</h4>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Situation:</strong> A tech company with 500 employees hires 30 new employees each month. The training process includes 15 procedure documents, 8 presentations, and 12 hours of recordings.
+                    </p>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Solution:</strong> The system automatically converts all materials into interactive learning units. Each employee receives a tailored path based on their role - a developer gets in-depth technical content, a salesperson gets emphasis on sales processes.
+                    </p>
+                    <p style="color: #065f46; font-weight: bold; line-height: 1.7;">
+                        <strong>Result:</strong> ⏱️ Saves 40 hours of work per new employee | 📈 Reduces onboarding process from 3 weeks to 10 days | 💰 Annual savings of approximately 180,000 ₪
+                    </p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 10px; border-left: 3px solid #10b981;">
+                    <h4 style="color: #065f46; margin-bottom: 12px; font-size: 1.2rem;">🏥 Scenario 2: Hospital Procedure Updates</h4>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Situation:</strong> A hospital needs to train 800 nurses on a new medical procedure. Preparing traditional training materials takes 3 months.
+                    </p>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Solution:</strong> The system receives the new procedure document and expert training recording, and converts them into an interactive learning module with clinical scenarios, questions, and immediate feedback. Each nurse learns at her own pace.
+                    </p>
+                    <p style="color: #065f46; font-weight: bold; line-height: 1.7;">
+                        <strong>Result:</strong> ⏱️ Preparation time: 1 week instead of 3 months | ✅ 100% of staff completed training within 10 days | 📊 45% improvement in knowledge retention
+                    </p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 10px; border-left: 3px solid #10b981;">
+                    <h4 style="color: #065f46; margin-bottom: 12px; font-size: 1.2rem;">🎓 Scenario 3: Personalized University Course</h4>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Situation:</strong> An academic institution with 1,200 students at different knowledge levels in an "Introduction to Computer Science" course.
+                    </p>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Solution:</strong> The system converts course materials into learning units with full personalization. An advanced student gets technical challenges, a beginner gets more detailed explanations and basic exercises.
+                    </p>
+                    <p style="color: #065f46; font-weight: bold; line-height: 1.7;">
+                        <strong>Result:</strong> 📈 32% improvement in test scores | 😊 60% improvement in student satisfaction | ⏱️ Saves 15 hours of teaching for staff
+                    </p>
+                </div>
+            </div>
+            
+            <div style="background: #dcfce7; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                <h4 style="color: #065f46; margin-bottom: 10px;">💡 Advanced Technological Capabilities:</h4>
+                <ul style="color: #374151; line-height: 1.8;">
+                    <li><strong>AI Learning Style Analysis:</strong> The system detects if the learner is visual, auditory, or kinesthetic and adapts content accordingly</li>
+                    <li><strong>Dynamic Difficulty Adjustment:</strong> If learner struggles - slows down and adds explanations; if succeeding - increases challenge</li>
+                    <li><strong>Quiz Generation from Content:</strong> Automatically generates questions, scenarios, and exercises from educational material</li>
+                    <li><strong>Smart Progress Tracking:</strong> Admin dashboard shows who's progressing, who's stuck, and where knowledge gaps exist</li>
                 </ul>
             </div>
         </div>
 
-        <!-- Module 2 -->
-        <div class="module-card">
-            <div class="module-header">
-                <div class="module-icon">🎨</div>
-                <div class="module-number">2</div>
-                <h2 class="module-title">Content Creation & Marketing</h2>
+        <!-- Module 2 Detailed -->
+        <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 35px; border-radius: 16px; margin-bottom: 30px; border-left: 5px solid #f59e0b;">
+            <h3 style="color: #92400e; font-size: 1.6rem; margin-bottom: 20px; display: flex; align-items: center;">
+                <span style="background: #f59e0b; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; font-weight: bold;">2</span>
+                AI Media Creation Studio - Use Cases
+            </h3>
+            
+            <div style="display: grid; gap: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 10px; border-left: 3px solid #f59e0b;">
+                    <h4 style="color: #92400e; margin-bottom: 12px; font-size: 1.2rem;">🎬 Scenario 1: Creating Product Tutorial Videos</h4>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Situation:</strong> A SaaS company launches a new feature and needs 25 tutorial videos (2-3 minutes each) in 5 languages. Traditional production: 3 months + 150,000 ₪.
+                    </p>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Solution:</strong> Team writes scripts, the studio generates videos with AI voiceovers in all languages, animations, and images. Simple editing in drag-and-drop interface.
+                    </p>
+                    <p style="color: #92400e; font-weight: bold; line-height: 1.7;">
+                        <strong>Result:</strong> ⏱️ Production time: 5 days instead of 3 months | 💰 Cost: 5,000 ₪ instead of 150,000 ₪ | 🌍 Immediate release in 5 languages
+                    </p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 10px; border-left: 3px solid #f59e0b;">
+                    <h4 style="color: #92400e; margin-bottom: 12px; font-size: 1.2rem;">🎨 Scenario 2: Images for Organizational Presentations</h4>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Situation:</strong> Marketing department needs 50 custom images for presentations, reports, and marketing content. Purchasing on Shutterstock: 15,000 ₪. Often can't find exactly what's needed.
+                    </p>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Solution:</strong> Team describes in English what they want to see, the studio generates precise images in company brand style within minutes.
+                    </p>
+                    <p style="color: #92400e; font-weight: bold; line-height: 1.7;">
+                        <strong>Result:</strong> 💰 90% cost savings | 🎯 Precise images exactly as needed | ⚡ Created in minutes instead of days of searching
+                    </p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 10px; border-left: 3px solid #f59e0b;">
+                    <h4 style="color: #92400e; margin-bottom: 12px; font-size: 1.2rem;">🎙️ Scenario 3: Voiceover for Online Course</h4>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Situation:</strong> University developing online course with 40 lessons. Professional voiceover in Hebrew and Arabic: 80,000 ₪ + two weeks production time.
+                    </p>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Solution:</strong> Studio generates natural-sounding AI voiceover in Hebrew and Arabic with professional intonation, including instant editing capabilities.
+                    </p>
+                    <p style="color: #92400e; font-weight: bold; line-height: 1.7;">
+                        <strong>Result:</strong> 💰 95% cost savings | ⏱️ Production within one day instead of two weeks | ✏️ Edits with one click, no re-recording needed
+                    </p>
+                </div>
             </div>
-            <p class="module-content">
-                Generate high-quality, brand-aligned marketing and educational content at scale. Create compelling product descriptions, social media posts, email campaigns, and multimedia content powered by advanced AI that learns your brand voice and messaging.
-            </p>
-            <div class="module-features">
-                <h4>Key Capabilities:</h4>
-                <ul>
-                    <li>AI-powered image generation with 100+ styles and templates</li>
-                    <li>Video content creation in multiple languages</li>
-                    <li>Smart chatbots trained on your content and products</li>
-                    <li>Support for 50+ languages for global reach</li>
+            
+            <div style="background: #fde68a; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                <h4 style="color: #92400e; margin-bottom: 10px;">💡 Technology Models and Capabilities:</h4>
+                <ul style="color: #374151; line-height: 1.8;">
+                    <li><strong>Image Generation Models:</strong> Midjourney, DALL-E, Stable Diffusion, and more - selecting the most suitable model for each use case</li>
+                    <li><strong>Video Creation:</strong> Runway, Pika, Synthesia - text to video, animations, and speaking avatars</li>
+                    <li><strong>Advanced Voiceover:</strong> ElevenLabs, Azure Speech - natural voiceovers in 50+ languages including Hebrew, Arabic, English</li>
+                    <li><strong>Smart Editing:</strong> Drag-and-drop interface for video editing, music addition, automatic subtitles</li>
+                    <li><strong>Style Memory:</strong> Platform remembers brand style and applies it automatically to every new creation</li>
                 </ul>
             </div>
         </div>
 
-        <!-- Module 3 -->
-        <div class="module-card">
-            <div class="module-header">
-                <div class="module-icon">⚙️</div>
-                <div class="module-number">3</div>
-                <h2 class="module-title">Intelligent Business Automation</h2>
+        <!-- Module 3 Detailed -->
+        <div style="background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); padding: 35px; border-radius: 16px; margin-bottom: 30px; border-left: 5px solid #8b5cf6;">
+            <h3 style="color: #5b21b6; font-size: 1.6rem; margin-bottom: 20px; display: flex; align-items: center;">
+                <span style="background: #8b5cf6; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 12px; font-weight: bold;">3</span>
+                Smart Bots Studio - Use Cases
+            </h3>
+            
+            <div style="display: grid; gap: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 10px; border-left: 3px solid #8b5cf6;">
+                    <h4 style="color: #5b21b6; margin-bottom: 12px; font-size: 1.2rem;">🎯 Scenario 1: Support Center Bot</h4>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Situation:</strong> Call center with 50 agents receives 5,000 inquiries per day. 60% are repetitive questions. Average time to find information: 4 minutes.
+                    </p>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Solution:</strong> Smart bot connected to internal knowledge bases, price lists, procedures, and CRM. Agent asks "What's the price for Product X for VIP customer?" - bot responds in 2 seconds with price, available discounts, and product link.
+                    </p>
+                    <p style="color: #5b21b6; font-weight: bold; line-height: 1.7;">
+                        <strong>Result:</strong> ⏱️ Saves 3.5 minutes per inquiry × 5,000 inquiries = 17,500 minutes per day | 💰 Annual savings: 1.2 million ₪ | 📈 45% improvement in response times
+                    </p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 10px; border-left: 3px solid #8b5cf6;">
+                    <h4 style="color: #5b21b6; margin-bottom: 12px; font-size: 1.2rem;">📊 Scenario 2: Data Analysis Bot for Managers</h4>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Situation:</strong> Managers waste 8 hours per week generating reports and analyzing data from Excel, Salesforce, and Google Analytics.
+                    </p>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Solution:</strong> Analysis bot connected to all data systems. Manager asks "What's the sales trend in the last quarter by region?" - bot analyzes, generates graphs, and displays insights within 30 seconds.
+                    </p>
+                    <p style="color: #5b21b6; font-weight: bold; line-height: 1.7;">
+                        <strong>Result:</strong> ⏱️ Saves 6 hours per manager per week | 💡 Get immediate insights instead of waiting for BI team | 📈 Faster decisions based on data
+                    </p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 10px; border-left: 3px solid #8b5cf6;">
+                    <h4 style="color: #5b21b6; margin-bottom: 12px; font-size: 1.2rem;">✍️ Scenario 3: Business Content Creation Bot</h4>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Situation:</strong> Sales team spends 4 hours creating customized price quotes for each large client (50 new clients per month).
+                    </p>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Solution:</strong> Content creation bot learned organization's quote style and structure. Salesperson enters client details - bot generates professional, customized quote within 5 minutes.
+                    </p>
+                    <p style="color: #5b21b6; font-weight: bold; line-height: 1.7;">
+                        <strong>Result:</strong> ⏱️ Saves 3.5 hours per quote × 50 = 175 hours per month | 💰 Annual savings: 350,000 ₪ | 🚀 Ability to handle 3x more opportunities
+                    </p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 10px; border-left: 3px solid #8b5cf6;">
+                    <h4 style="color: #5b21b6; margin-bottom: 12px; font-size: 1.2rem;">🔍 Scenario 4: Internal Knowledge Search Bot</h4>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Situation:</strong> Organization with 2,000 employees with hundreds of documents in SharePoint. Employee searching for specific procedure - takes 15-30 minutes to find.
+                    </p>
+                    <p style="color: #374151; line-height: 1.7; margin-bottom: 10px;">
+                        <strong>The Solution:</strong> Search bot connected to SharePoint, OneDrive, emails, and internal systems. Employee asks "How do I handle a customer complaint?" - bot returns relevant procedure + examples from past incidents within 5 seconds.
+                    </p>
+                    <p style="color: #5b21b6; font-weight: bold; line-height: 1.7;">
+                        <strong>Result:</strong> ⏱️ Saves 25 minutes per search | 💼 2,000 employees × 3 searches per day = 150,000 minutes per month | 💰 Annual savings: 3 million ₪
+                    </p>
+                </div>
             </div>
-            <p class="module-content">
-                Deploy enterprise-grade AI bots that automate customer support, lead qualification, data analysis, and employee onboarding. These bots understand your business processes and can handle complex tasks while maintaining consistent, professional communication.
-            </p>
-            <div class="module-features">
-                <h4>Key Capabilities:</h4>
-                <ul>
-                    <li>Multi-language support with advanced NLP understanding</li>
-                    <li>Seamless integration with all enterprise systems and databases</li>
-                    <li>Intelligent routing and escalation protocols</li>
-                    <li>Real-time learning and continuous improvement</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Module 4 -->
-        <div class="module-card">
-            <div class="module-header">
-                <div class="module-icon">🔍</div>
-                <div class="module-number">4</div>
-                <h2 class="module-title">Organizational Knowledge Assistant</h2>
-            </div>
-            <p class="module-content">
-                Build an internal knowledge hub that helps employees instantly find the information they need. Create a smart assistant that understands your organization's unique knowledge, policies, and procedures while maintaining security and confidentiality.
-            </p>
-            <div class="module-features">
-                <h4>Key Capabilities:</h4>
-                <ul>
-                    <li>Connections to SharePoint, OneDrive, Google Drive, and more</li>
-                    <li>Natural language search across all organizational documents</li>
-                    <li>Automatic knowledge base maintenance and updates</li>
-                    <li>Support for 50+ languages for global teams</li>
+            
+            <div style="background: #ddd6fe; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                <h4 style="color: #5b21b6; margin-bottom: 10px;">💡 Bot Technology Capabilities:</h4>
+                <ul style="color: #374151; line-height: 1.8;">
+                    <li><strong>Advanced Natural Language Understanding:</strong> Bots understand intentions, organizational slang, and internal abbreviations</li>
+                    <li><strong>Continuous Learning:</strong> Bots improve from every interaction and learn changing needs</li>
+                    <li><strong>Information Security:</strong> Precise permissions - each user sees only what's allowed</li>
+                    <li><strong>Multi-language Support:</strong> Single bot responds in Hebrew, Arabic, English - based on user's language</li>
+                    <li><strong>No-Code Creation:</strong> Build complete bot within 30 minutes without programming knowledge</li>
                 </ul>
             </div>
         </div>
@@ -725,11 +956,11 @@
         <!-- Integration Layer -->
         <div class="modules-intro" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-left-color: #3b82f6;">
             <h3 style="color: #1e40af;">🔗 Unified Integration Layer</h3>
-            <p style="color: #1e3a8a;">All modules share a unified integration layer that connects to SharePoint, OneDrive, Google Drive, CRM systems, SQL databases, and LMS platforms—enabling seamless data flow and unified knowledge access across your entire organization.</p>
+            <p style="color: #1e3a8a;">All three modules connect to an advanced integration layer supporting connections to SharePoint, OneDrive, Google Drive, CRM systems, databases, and LMS platforms - enabling immediate access to all organizational knowledge in one place</p>
         </div>
 
         <!-- Benefits Section -->
-        <h2 class="section-title">Key Business Benefits</h2>
+        <h2 class="section-title">Key Benefits for Your Organization</h2>
         
         <div class="benefits-grid">
             <div class="benefit-card">
@@ -738,9 +969,9 @@
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
-                    <h3>60% Reduction in Time-to-Productivity</h3>
+                    <h3>60% Time Savings</h3>
                 </div>
-                <p>Automatic knowledge transfer and training acceleration using AI-powered content creation, reducing employee onboarding time and accelerating the ability for teams to become productive contributors.</p>
+                <p>Automatic conversion of source materials into interactive learning content, dramatic reduction in time searching for information, and immediate answers to employee questions</p>
             </div>
             
             <div class="benefit-card">
@@ -753,7 +984,7 @@
                     </svg>
                     <h3>28% Reduction in Time-to-Proficiency</h3>
                 </div>
-                <p>Personalized learning paths and interactive training experiences for every employee, combining micro-learning with personalized AI tutoring to accelerate mastery.</p>
+                <p>Personalized learning tailored to every employee with full customization, accelerating the path to full productivity</p>
             </div>
             
             <div class="benefit-card">
@@ -761,9 +992,9 @@
                     <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="#6b46c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
                     </svg>
-                    <h3>Improved Organizational Knowledge Retention</h3>
+                    <h3>Organizational Knowledge Preservation</h3>
                 </div>
-                <p>Capture and preserve critical organizational knowledge before it walks out the door, ensuring consistent knowledge transfer and reducing institutional knowledge loss.</p>
+                <p>Capture and preserve critical organizational knowledge before it leaves, ensuring consistent knowledge transfer and reducing institutional knowledge loss</p>
             </div>
             
             <div class="benefit-card">
@@ -772,9 +1003,9 @@
                         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                         <polyline points="22 4 12 14.01 9 11.01"></polyline>
                     </svg>
-                    <h3>Increased Efficiency & Productivity</h3>
+                    <h3>Improved Efficiency & Productivity</h3>
                 </div>
-                <p>Automate routine tasks and enable teams to focus on high-value work. Intelligent bots handle repetitive queries and processes, freeing your workforce for strategic initiatives.</p>
+                <p>Automate routine tasks and enable teams to focus on high-value work. Smart bots handle repetitive queries and processes, freeing workforce for strategic initiatives</p>
             </div>
         </div>
 
@@ -787,7 +1018,7 @@
                     <line x1="6" y1="20" x2="6" y2="14"></line>
                     <line x1="3" y1="20" x2="21" y2="20"></line>
                 </svg>
-                SliceKnowledge ROI Impact
+                Return on Investment (ROI) with SliceKnowledge
             </h2>
             
             <div class="roi-grid">
@@ -803,32 +1034,32 @@
                 
                 <div class="roi-card">
                     <div class="roi-value">40%</div>
-                    <div class="roi-label">Reduction in training costs</div>
+                    <div class="roi-label">Improvement in response times</div>
                 </div>
             </div>
             
-            <p class="roi-note">*These metrics are based on average results from SliceKnowledge customer implementations in 2024</p>
+            <p class="roi-note">*Data based on average results from SliceKnowledge customer implementations in 2024</p>
         </div>
 
         <!-- Target Audience -->
         <div class="audience-section">
-            <h3>Perfect for All Types of Organizations</h3>
+            <h3>Suitable for All Types of Organizations</h3>
             <div class="audience-grid">
                 <div class="audience-item">
                     <div class="audience-emoji">🏢</div>
-                    <h4>Large Enterprises</h4>
+                    <h4>Business Organizations</h4>
                 </div>
                 <div class="audience-item">
-                    <div class="audience-emoji">🛍️</div>
-                    <h4>Retail & Ecommerce</h4>
+                    <div class="audience-emoji">🏛️</div>
+                    <h4>Government Bodies</h4>
                 </div>
                 <div class="audience-item">
                     <div class="audience-emoji">🎓</div>
-                    <h4>Educational Institutions</h4>
+                    <h4>Academic Institutions</h4>
                 </div>
                 <div class="audience-item">
                     <div class="audience-emoji">📚</div>
-                    <h4>Healthcare Organizations</h4>
+                    <h4>Education Systems</h4>
                 </div>
             </div>
         </div>
@@ -846,7 +1077,7 @@
                     </svg>
                 </div>
                 <h3>1. Connect Your Data Sources</h3>
-                <p>Connect to your organization's existing knowledge repositories—documents, videos, databases, internal systems, and content libraries—with just a few clicks.</p>
+                <p>Connect to existing organizational knowledge repositories - documents, presentations, recordings, databases, and internal systems - with just a few clicks</p>
             </div>
             
             <div class="step">
@@ -858,8 +1089,8 @@
                         <path d="M12 20v2"></path>
                     </svg>
                 </div>
-                <h3>2. Configure with AI-Powered Training</h3>
-                <p>Our platform automatically processes your data and creates an intelligent bot trained specifically for your organization's unique needs, culture, and business objectives.</p>
+                <h3>2. AI-Powered Configuration</h3>
+                <p>Platform automatically processes your data and creates intelligent bots trained specifically for your organization's unique needs, culture, and business objectives</p>
             </div>
             
             <div class="step">
@@ -872,7 +1103,7 @@
                     </svg>
                 </div>
                 <h3>3. Deploy & Monitor</h3>
-                <p>Launch your assistant to your team and users with our seamless deployment options. Monitor performance in real-time with detailed analytics and continuous improvement insights.</p>
+                <p>Launch your assistant to team and users with seamless deployment options. Monitor performance in real-time with detailed analytics and continuous improvement insights</p>
             </div>
         </div>
 
@@ -881,15 +1112,15 @@
         
         <div class="testimonials">
             <div class="testimonial">
-                <div class="stars">★★★★★</div>
-                <p class="quote">"SliceKnowledge has transformed our training program. We've reduced onboarding time by 60% and our employees are now equipped with instant access to organizational knowledge. The intuitive interface and comprehensive multimedia capabilities gave us the power to create intelligent assistants without any coding expertise."</p>
-                <div class="author">Sarah Johnson, Director of HR</div>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="quote">"Slice has saved us over 60% of the work time spent building content and answering employee questions, transforming organizational knowledge into an accessible and efficient resource. Smart assistants and the ability to create multimedia content with ease have given us the power to create intelligent assistants without any coding expertise."</p>
+                <div class="author">Liat Segev, HR Director</div>
             </div>
             
             <div class="testimonial">
-                <div class="stars">★★★★★</div>
-                <p class="quote">"Since implementing SliceKnowledge, our support team has been able to focus on complex issues. The platform is incredibly user-friendly and works across all our departments. The quick implementation and strong support have made this a game-changer for our organization."</p>
-                <div class="author">Corporate Training Manager</div>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="quote">"Since implementing Slice, our support center team is not alone. They have a supporting system that answers them in natural language, connected to all our systems, and provides accurate answers within seconds. Productivity has increased significantly."</p>
+                <div class="author">HR Manager</div>
             </div>
         </div>
 
@@ -924,11 +1155,11 @@
                 <ul class="feature-list">
                     <li>
                         <div class="feature-bullet"></div>
-                        Personalized content generation for every use case—training, marketing, support
+                        Personalized content generation for every use case - training, marketing, support
                     </li>
                     <li>
                         <div class="feature-bullet"></div>
-                        Multi-format content creation—text, images, audio, video
+                        Multi-format content creation - text, images, audio, video
                     </li>
                     <li>
                         <div class="feature-bullet"></div>
@@ -945,10 +1176,10 @@
         <!-- Footer -->
         <div class="footer">
             <div class="footer-content">
-                <p>SliceKnowledge - AI for Organizational Growth</p>
+                <p>SliceKnowledge - Turning Knowledge Into Value</p>
             </div>
             <div class="footer-contact">
-                <div>📞 Phone: +1-888-123-4567</div>
+                <div>📞 Phone: 058-622-9970</div>
                 <div>✉️ info@sliceknowledge.com</div>
             </div>
         </div>
